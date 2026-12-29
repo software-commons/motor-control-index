@@ -1,0 +1,62 @@
+{
+  "edition": "0.1.0",
+  "fields": [
+    "effector",
+    "side",
+    "posture",
+    "support",
+    "task",
+    "sequence",
+    "strategy",
+    "objective",
+    "geometry",
+    "frame",
+    "device",
+    "feedback",
+    "expertise",
+    "practice",
+    "exposure",
+    "population",
+    "outcome",
+    "error",
+    "result",
+    "basis",
+    "limitation"
+  ],
+  "retrieve": [
+    "effector",
+    "task",
+    "sequence",
+    "device"
+  ],
+  "applicable": [
+    "effector",
+    "side",
+    "posture",
+    "support",
+    "task",
+    "sequence",
+    "strategy",
+    "objective",
+    "geometry",
+    "frame",
+    "device",
+    "feedback",
+    "expertise",
+    "practice",
+    "exposure",
+    "population",
+    "outcome",
+    "error"
+  ],
+  "compare": [
+    "objective",
+    "outcome",
+    "geometry",
+    "frame",
+    "error",
+    "exposure",
+    "strategy",
+    "result"
+  ]
+}

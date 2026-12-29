@@ -1,0 +1,58 @@
+name: Motor Control
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  domain:
+    name: Motor Control validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          path: index
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/.github
+          path: policy
+          ref: ab26f278422772f2d9e5d4dd016407d14372a710
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/.github
+          path: standard
+          ref: 2db0a594e7dbc50c62659c9e306e9c2e3c48a0da
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/commons-engine
+          path: engine
+          ref: a86b40ced8a6c064b47033a14bcfcbd16f16a35f
+          persist-credentials: false
+      - name: Check policy and reader before installing
+        run: |
+          python -I -B index/tools/check_adoption.py policy standard engine
+          python -m pip install --disable-pip-version-check -r policy/tools/sces/requirements.txt setuptools==80.9.0 wheel==0.45.1
+          python -m pip install --no-index --no-build-isolation --no-deps ./engine
+          python -I -B policy/tools/sces/validate.py --policy-only
+      - name: Exercise the offline draft without publication
+        working-directory: index
+        run: |
+          python -B motor.py build
+          cp build/knowledge.json "$RUNNER_TEMP/first.json"
+          python -B motor.py build
+          cmp "$RUNNER_TEMP/first.json" build/knowledge.json
+          python -B -m unittest -v
+          python -B demo.py
+          python -I -B ../standard/tools/qualification/knowledge.py build fixtures/cases.json --fixture
