@@ -26,10 +26,18 @@ def validate(directory, root):
         identity = key(claim)
         if registry.dispositions.get(identity, {}).get("evidence") == "supported":
             registry.check_eligibility(identity, now)
-            selected.add(claim["id"])
-    rows = json.loads((root / "build/studies/knowledge.json").read_bytes())["records"]
-    if not selected or sorted(selected) != sorted(row["id"] for row in rows):
-        raise ValueError("projected and eligible study sets differ")
+            selected.add((claim["id"], str(claim["revision"])))
+    document = json.loads((root / "build/studies/knowledge.json").read_bytes())
+    projected = []
+    for row in document["records"]:
+        name = row["id"]
+        evidence = document["evidence"][name]
+        if (row["evidence"] != [name] or evidence["locator"] != "sces:claim/" + name
+                or evidence["status"] != "provisional"):
+            raise ValueError("unexpected claim binding")
+        projected.append((name, evidence["revision"]))
+    if not selected or sorted(selected) != sorted(projected):
+        raise ValueError("projected and eligible claim revisions differ")
     print(f"{len(selected)} eligible reports. No publication decision.")
 
 
