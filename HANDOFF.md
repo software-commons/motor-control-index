@@ -1,3 +1,27 @@
+# MCI-02 · Independent draft 0.3.0
+
+Stop before Measurement Index integration. No polling, scheduled continuation, final qualification, tag or publication. No changes to Commons Engine or shared policies.
+
+First command in a prepared Python 3.12 environment at the repository root
+
+```sh
+python -B -m unittest test_motor.MotorTests.test_absent_and_unsupported_measurement
+```
+
+This tests refusal only. Follow [offline replay](README.md), [field rules](docs/mapping.md), [review and changes](research/replay-03.md), [source decisions](research/decisions-03.md) and [deferred T1–T10](docs/measurement.md). No conversion, pooling, clinical inference, universal ranking or layout advice. Recheck before reuse and by 29 June 2027.
+
+| Input or output | SHA-256 |
+|---|---|
+| registry/study-inputs.json | 34e0f6eb2f05e56a1dbca570c5338de7181f5269683683ba3396842a78b100c7 |
+| research/cases.json, file bytes | d2c3e03de156d83421e4ab7667ad1f1e88df21c06800ff0e19572e2f58c79aec |
+| build/studies/knowledge.json | 46ee6296bd042734057595d71357f64f70bdcae3720be38de6fc8b82cae10cff |
+| build/knowledge.json | 25e2b78847cf8ff28fdc5ca0c5400e8c1a4c9d5b9d764154a05b756bf9d5a549 |
+
+The study package holds 15 reports with one supplemental methods claim. No new study entered the original denominator. The pinned checks cover 16 eligible claim revisions, 24 study cases and 12 separate fictional cases. Prior notes below refer to their own trees only.
+
+---
+
+
 # MCI-01 · Research checkpoint 0.2.0
 
 This development draft stops before Measurement Index integration. There is no canonical release, publication decision, clinical advice or general ranking. Do not poll or schedule continuation.

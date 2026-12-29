@@ -21,15 +21,20 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual(claim["subject"], entity["id"])
                 self.assertNotIn(name, identities)
                 identities.add(name)
-        self.assertEqual(identities, {row["id"] for row in studies.build()["records"]})
+        self.assertEqual(identities, {row["id"] for row in studies.build()["records"]} | {studies.METHOD})
 
     def test_search_and_coverage(self):
         def read(name):
             return json.loads((studies.ROOT / name).read_bytes())
 
         current = read("registry/coverage/current.json")
-        self.assertEqual(current, read("registry/coverage/snapshots/0.2.0.json"))
-        jsonschema.validate(current, read("schemas/domain/coverage-0.2.schema.json"))
+        self.assertEqual(current, read("registry/coverage/snapshots/0.3.0.json"))
+        jsonschema.validate(current, read("schemas/domain/coverage-0.3.schema.json"))
+        previous = read("registry/coverage/snapshots/0.2.0.json")
+        for key in ("areas", "findings", "cutoff", "deferred"):
+            self.assertEqual(current[key], previous[key])
+        self.assertEqual([r["inputs"] for r in read("research/history/cases.json")],
+                         [r["inputs"] for r in read("research/cases.json")[:12]])
         candidates = read("research/candidates.json")
         searches = read("research/search.json")
         self.assertEqual(len(searches), 19)

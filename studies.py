@@ -5,25 +5,39 @@ from pathlib import Path
 
 from commons_engine import Engine, VERSION, digest, encode, parse
 
+from selection import selected_records
+
 ROOT = Path(__file__).resolve().parent
 STUDIES = ROOT / "build/studies/knowledge.json"
-EDITION = "0.2.0"
+EDITION = "0.3.0"
 FILTERS = ("task", "device", "effector", "sequence")
 SETUP = ("population", "posture", "device", "expertise", "exposure", "geometry",
          "frame", "error", "effector", "sequence", "task", "outcome", "objective")
-COMPARE = ["objective", "outcome", "geometry", "frame", "error", "exposure", "result"]
+PHYSICAL = ("pitch", "travel", "layout", "digit_sequence", "grip", "practice")
+SETUP += ("classification", *PHYSICAL)
+METHOD = "alternation-method"
+METHOD_FIELDS = ("definitions", "instruction", "formula", "reported_unit", "unit_caveat",
+                 "method_locator", "method_citation", "method_recheck")
+COMPARE = ["objective", "outcome", "geometry", "frame", "error", "exposure", "result",
+           "classification", *PHYSICAL, "posture"]
 
 
 def operations():
-    base = {"evidence": ["policy"]}
+    base = {"evidence": ["policy", "mapping"]}
     tests = [{"if": [{"eq": [{"input": k}, {"const": "*"}]}, {"const": True},
                      {"eq": [{"input": k}, {"field": k}]}]} for k in FILTERS]
     # No default match for a field outside the declared setup vocabulary.
     expression = {"const": "unsupported"}
     for key in reversed(SETUP):
         same = {"eq": [{"field": key}, {"input": "proposed"}]}
+        other = {"field": "unresolved_proposal"}
+        if key == "posture":
+            positions = {"const": ["seated", "standing"]}
+            contrast = {"all": [{"contains": [positions, x]}
+                                for x in ({"field": key}, {"input": "proposed"})]}
+            other = {"if": [contrast, {"const": "different"}, other]}
         expression = {"if": [{"eq": [{"input": "condition"}, {"const": key}]},
-                             {"if": [same, {"const": "same"}, {"const": "different"}]},
+                             {"if": [same, {"const": "same"}, other]},
                              expression]}
     # Evaluate complete task and device labels first. Skip missing attributes
     # on already excluded rows without suppressing conflicts among candidates.
@@ -35,7 +49,7 @@ def operations():
                          explanation="Exact study labels. * skips that constraint. Inspect limits."),
         "applicable": dict(base, kind="rule", inputs={"condition": "string", "proposed": "string"},
                            output="string", expression=expression,
-                           explanation="One condition only. No inference from missing data."),
+                           explanation="Exact descriptor only. Only seated versus standing establishes difference. See docs/mapping.md."),
         "compare": dict(base, kind="compare", fields=COMPARE,
                         explanation="Literal prerequisites only. Missing or differing conditions block "
                         "comparison. No ranking, pooled measure or verified cost."),
@@ -60,31 +74,23 @@ def build(root=ROOT):
     manifest = inputs(root)
     ops = operations()
     ledger = {"policy": dict(revision=EDITION, status="policy", locator="studies.py#operations")}
+    ledger["mapping"] = dict(revision=EDITION, status="policy", locator="docs/mapping.md")
     records = []
-    fields = dict.fromkeys((*SETUP, "area", "result", "basis", "limitation", "citation",
+    fields = dict.fromkeys((*SETUP, *METHOD_FIELDS, "unresolved_proposal", "protocol",
+                            "area", "result", "basis", "limitation", "citation",
                             "locator", "title", "conditions", "rights", "recheck"), "string")
-    for path in sorted(manifest):
-        if not path.startswith("sces/records/disposition/"):
-            continue
-        decision = parse((root / path).read_bytes())
-        if (decision["verification"], decision["evidence"]) != ("independently-reviewed", "supported"):
-            continue
-        target = decision["target"]
-        name = target["id"]
-        revision = target["revision"]
-
-        def record(kind, identifier, rev=1):
-            relative = f"sces/records/{kind}/{identifier}--{rev}.json"
-            if relative not in manifest:
-                raise ValueError("unbound record")
-            return parse((root / relative).read_bytes())
-
-        claim = record("claim", name, revision)
-        binding = record("dependency", "basis-" + name)
-        source = record("source", binding["basis"]["id"], binding["basis"]["revision"])
-        if binding["claim"] != target or claim["category"] != "reported":
-            raise ValueError("unsupported mapping")
-        ledger[name] = dict(status="provisional", revision=str(revision), locator="sces:claim/" + name)
+    selected = {}
+    for claim, binding, source in selected_records(root, manifest):
+        name = claim["id"]
+        if claim["category"] != "reported" or claim["revision"] != 1 or name in ledger:
+            raise ValueError("requires reviewed mapping")
+        selected[name] = claim, binding, source
+        ledger[name] = dict(status="provisional", revision=str(claim["revision"]),
+                            locator="sces:claim/" + name)
+    method = selected.pop(METHOD, None)
+    if method and "finger-repetition" not in selected:
+        raise ValueError("orphan method")
+    for name, (claim, binding, source) in selected.items():
         scope = claim["scope"]
         values = {k: v for k, v in scope.items() if k in fields and "not-specified" not in v
                   and "unspecified" not in v}
@@ -96,22 +102,39 @@ def build(root=ROOT):
             values.pop("effector", None)
             values["limitation"] += " Hand is a device classification only. Limb use was not specified."
         # Use only labels recoverable from the mapped claim or its cited methods.
-        values["objective"] = scope["task"]
+        values["protocol"] = scope["exposure"]
+        values.pop("exposure", None)
         if name == "typing-transition":
-            values.update(sequence="successive-keys", geometry="French-AZERTY-reference",
+            values.update(sequence="successive-keys", classification="French-AZERTY-reference",
                           objective="copy-word", expertise="proficiency-groups")
         elif name == "foot-geometry":
             values.update(geometry=scope["exposure"], frame="floor-in-front")
-            values.pop("exposure")
+            values.pop("protocol")
         elif name == "reach-preparation":
             values.update(geometry="shoulder-height-45-degrees-right", frame="body-midline")
         elif name == "click-drag":
             values.update(sequence="point-click-versus-point-drag")
         elif name == "finger-repetition":
-            values.update(sequence="two-finger-alternation")
+            values.update(sequence="two-finger-alternation", exposure=scope["exposure"])
+            if method:
+                definition, citation, paper = method
+                if definition["subject"] != claim["subject"] or definition["scope"]["study"] != scope["study"]:
+                    raise ValueError("wrong method subject")
+                values.update(definitions=definition["statement"], instruction=definition["conditions"][0],
+                              formula="accumulative repetition/frequency", reported_unit="keys/s",
+                              unit_caveat=definition["limitations"][0], method_locator=paper["locator"],
+                              method_citation=citation["citation"]["locator"],
+                              method_recheck=definition["revalidation"]["due"])
         elif name == "tapping-transfer":
             values.update(sequence="tap-then-walk")
-        facts = {key: dict(value=values.get(key), evidence=[name]) for key in fields}
+        facts = {}
+        for key in fields:
+            evidence = [name, "mapping"]
+            if key == "unresolved_proposal":
+                evidence = ["mapping"]
+            elif key in METHOD_FIELDS and name == "finger-repetition" and method:
+                evidence = [METHOD, "mapping"]
+            facts[key] = dict(value=values.get(key), evidence=evidence)
         records.append(dict(id=name, label=source["title"], aliases=[scope["study"]],
                             links=[], facts=facts, evidence=[name]))
     if not records:
@@ -129,14 +152,24 @@ def build(root=ROOT):
 
 
 def query(name, args):
-    doc = build()
+    return inspection(build())(name, args)
+
+
+def inspection(doc):
+    """Open once against a verified build for batch inspection."""
     engine = Engine.open(STUDIES, sha256=digest(encode(doc)))
+    return lambda name, args: inspect_request(doc, engine, name, args)
+
+
+def inspect_request(doc, engine, name, args):
     if name == "describe" and not args:
         return engine.describe()
     if name == "inspect" and set(args) == {"id"}:
         for row in doc["records"]:
             if row["id"] == args["id"]:
                 return dict(status="unqualified", evidence=doc["evidence"][row["id"]],
+                            sources={k: v["evidence"] for k, v in row["facts"].items()},
+                            ledger=doc["evidence"],
                             **{k: v["value"] for k, v in row["facts"].items()})
         raise ValueError("unknown study")
     if name == "applicable":
@@ -147,11 +180,11 @@ def query(name, args):
         if set(args) - {"id", "condition", "proposed"}:
             raise ValueError("invalid condition or extra input")
         item = args.get("proposed")
-        if item is None or isinstance(item, str) and not item.strip():
+        if "proposed" not in args or isinstance(item, str) and item.strip().lower() in ("", "unknown"):
             if args["condition"] not in SETUP:
                 raise ValueError("invalid condition")
             return dict(status="unresolved", missing=[args["condition"]], value=None)
-    if name not in operations():
+    if name not in doc["rules"]["operations"]:
         raise ValueError("unsupported operation, no ranking or certification")
     return engine.run(name, **args)
 
