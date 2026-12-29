@@ -1,6 +1,6 @@
 {
-  "edition": "0.2.0",
-  "predecessor": "0.1.0",
+  "edition": "0.3.0",
+  "predecessor": "0.2.0",
   "cutoff": "2026-12-28",
   "areas": {
     "M1": {
@@ -102,19 +102,19 @@
       "reports": "unqualified",
       "study_cases": 4,
       "synthetic_cases": 4,
-      "review": "research/operations-review.md"
+      "review": "research/replay-03.md"
     },
     "applicable": {
       "reports": "unqualified",
-      "study_cases": 4,
+      "study_cases": 16,
       "synthetic_cases": 4,
-      "review": "research/operations-review.md"
+      "review": "research/replay-03.md"
     },
     "compare": {
       "reports": "unqualified",
       "study_cases": 4,
       "synthetic_cases": 4,
-      "review": "research/operations-review.md"
+      "review": "research/replay-03.md"
     }
   },
   "deferred": [

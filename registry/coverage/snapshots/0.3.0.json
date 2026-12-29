@@ -1,0 +1,146 @@
+{
+  "edition": "0.3.0",
+  "predecessor": "0.2.0",
+  "cutoff": "2026-12-28",
+  "areas": {
+    "M1": {
+      "passes": 3,
+      "candidates": 28,
+      "context": 0,
+      "excluded": 26,
+      "claims": [
+        "harness-range",
+        "reach-preparation"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    },
+    "M2": {
+      "passes": 3,
+      "candidates": 14,
+      "context": 5,
+      "excluded": 7,
+      "claims": [
+        "reach-initiation",
+        "startle-response"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    },
+    "M3": {
+      "passes": 4,
+      "candidates": 13,
+      "context": 5,
+      "excluded": 6,
+      "claims": [
+        "finger-repetition",
+        "typing-transition"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    },
+    "M4": {
+      "passes": 3,
+      "candidates": 32,
+      "context": 4,
+      "excluded": 25,
+      "claims": [
+        "click-drag",
+        "foot-geometry",
+        "mouse-correction"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    },
+    "M5": {
+      "passes": 3,
+      "candidates": 18,
+      "context": 4,
+      "excluded": 10,
+      "claims": [
+        "gaze-reach",
+        "head-cursor",
+        "lip-kinematics",
+        "multimodal-selection"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    },
+    "M6": {
+      "passes": 3,
+      "candidates": 31,
+      "context": 3,
+      "excluded": 26,
+      "claims": [
+        "fatigue-learning",
+        "tapping-transfer"
+      ],
+      "search": "complete",
+      "population_review": "bounded",
+      "evidence_review": "independently-reviewed",
+      "broader_contrast": "insufficient",
+      "assessment": "research/coverage-review.md#challenge-by-question"
+    }
+  },
+  "operations": {
+    "retrieve": {
+      "reports": "unqualified",
+      "study_cases": 4,
+      "synthetic_cases": 4,
+      "review": "research/replay-03.md"
+    },
+    "applicable": {
+      "reports": "unqualified",
+      "study_cases": 16,
+      "synthetic_cases": 4,
+      "review": "research/replay-03.md"
+    },
+    "compare": {
+      "reports": "unqualified",
+      "study_cases": 4,
+      "synthetic_cases": 4,
+      "review": "research/replay-03.md"
+    }
+  },
+  "deferred": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10"
+  ],
+  "findings": {
+    "supported": 15,
+    "disputed": 0,
+    "insufficient_broader_contrasts": 6,
+    "unfinished_searches": 0,
+    "excluded": 100,
+    "context": 21
+  },
+  "exclusions": [
+    "human trials",
+    "injury predictions",
+    "layout rankings",
+    "training software"
+  ]
+}

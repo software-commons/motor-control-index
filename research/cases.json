@@ -146,8 +146,8 @@
       "proposed": "French-AZERTY-reference"
     },
     "expect": {
-      "status": "unqualified",
-      "value": "same"
+      "status": "unresolved",
+      "value": null
     }
   },
   {
@@ -159,8 +159,8 @@
       "proposed": "19 mm pitch"
     },
     "expect": {
-      "status": "unqualified",
-      "value": "different"
+      "status": "unresolved",
+      "value": null
     }
   },
   {
@@ -172,8 +172,8 @@
       "proposed": "0"
     },
     "expect": {
-      "status": "unqualified",
-      "value": "unsupported"
+      "status": "unresolved",
+      "value": null
     }
   },
   {
@@ -210,9 +210,9 @@
           "equal": true
         },
         "geometry": {
-          "left": "French-AZERTY-reference",
-          "right": "French-AZERTY-reference",
-          "equal": true
+          "left": null,
+          "right": null,
+          "equal": null
         },
         "frame": {
           "left": null,
@@ -225,14 +225,54 @@
           "equal": true
         },
         "exposure": {
-          "left": "single-words",
-          "right": "single-words",
-          "equal": true
+          "left": null,
+          "right": null,
+          "equal": null
         },
         "result": {
           "left": "In the word-copying analysis, intervals classified as bimanual were shorter than those classified as unimanual. The transition effect was larger in the more proficient group.",
           "right": "In the word-copying analysis, intervals classified as bimanual were shorter than those classified as unimanual. The transition effect was larger in the more proficient group.",
           "equal": true
+        },
+        "classification": {
+          "left": "French-AZERTY-reference",
+          "right": "French-AZERTY-reference",
+          "equal": true
+        },
+        "pitch": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "travel": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "layout": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "digit_sequence": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "grip": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "practice": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "posture": {
+          "left": null,
+          "right": null,
+          "equal": null
         }
       }
     }
@@ -249,8 +289,8 @@
       "value": {
         "objective": {
           "left": "copy-word",
-          "right": "alternating-two-finger-typing",
-          "equal": false
+          "right": null,
+          "equal": null
         },
         "outcome": {
           "left": "inter-keystroke-interval",
@@ -258,7 +298,7 @@
           "equal": false
         },
         "geometry": {
-          "left": "French-AZERTY-reference",
+          "left": null,
           "right": null,
           "equal": null
         },
@@ -273,14 +313,54 @@
           "equal": null
         },
         "exposure": {
-          "left": "single-words",
+          "left": null,
           "right": "15-seconds",
-          "equal": false
+          "equal": null
         },
         "result": {
           "left": "In the word-copying analysis, intervals classified as bimanual were shorter than those classified as unimanual. The transition effect was larger in the more proficient group.",
           "right": "The report describes higher repetition rates for the more affected hand than for the comparison hand in controls.",
           "equal": false
+        },
+        "classification": {
+          "left": "French-AZERTY-reference",
+          "right": null,
+          "equal": null
+        },
+        "pitch": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "travel": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "layout": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "digit_sequence": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "grip": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "practice": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "posture": {
+          "left": null,
+          "right": null,
+          "equal": null
         }
       }
     }
@@ -296,9 +376,9 @@
       "status": "unresolved",
       "value": {
         "objective": {
-          "left": "pointing",
-          "right": "pointing",
-          "equal": true
+          "left": null,
+          "right": null,
+          "equal": null
         },
         "outcome": {
           "left": "movement-time",
@@ -329,6 +409,46 @@
           "left": "The study reports that movement time varied with both width and distance and that a single width-to-distance ratio did not capture both dependencies.",
           "right": "The study reports that movement time varied with both width and distance and that a single width-to-distance ratio did not capture both dependencies.",
           "equal": true
+        },
+        "classification": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "pitch": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "travel": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "layout": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "digit_sequence": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "grip": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "practice": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "posture": {
+          "left": "standing",
+          "right": "standing",
+          "equal": true
         }
       }
     }
@@ -344,9 +464,9 @@
       "status": "unresolved",
       "value": {
         "objective": {
-          "left": "pointing",
+          "left": null,
           "right": "copy-word",
-          "equal": false
+          "equal": null
         },
         "outcome": {
           "left": "movement-time",
@@ -355,8 +475,8 @@
         },
         "geometry": {
           "left": "width-2-to-10cm-distance-10-to-100cm",
-          "right": "French-AZERTY-reference",
-          "equal": false
+          "right": null,
+          "equal": null
         },
         "frame": {
           "left": "floor-in-front",
@@ -370,15 +490,211 @@
         },
         "exposure": {
           "left": null,
-          "right": "single-words",
+          "right": null,
           "equal": null
         },
         "result": {
           "left": "The study reports that movement time varied with both width and distance and that a single width-to-distance ratio did not capture both dependencies.",
           "right": "In the word-copying analysis, intervals classified as bimanual were shorter than those classified as unimanual. The transition effect was larger in the more proficient group.",
           "equal": false
+        },
+        "classification": {
+          "left": null,
+          "right": "French-AZERTY-reference",
+          "equal": null
+        },
+        "pitch": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "travel": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "layout": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "digit_sequence": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "grip": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "practice": {
+          "left": null,
+          "right": null,
+          "equal": null
+        },
+        "posture": {
+          "left": "standing",
+          "right": null,
+          "equal": null
         }
       }
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "positive",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "classification",
+      "proposed": "French-AZERTY-reference"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": "same"
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "negative",
+    "inputs": {
+      "id": "foot-geometry",
+      "condition": "posture",
+      "proposed": "seated"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": "different"
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "negative",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "comfort",
+      "proposed": "yes"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": "unsupported"
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "foot-geometry",
+      "condition": "posture",
+      "proposed": "unknown"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "reach-preparation",
+      "condition": "posture",
+      "proposed": " "
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "foot-geometry",
+      "condition": "posture",
+      "proposed": ""
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "conflict",
+    "inputs": {
+      "id": "finger-repetition",
+      "condition": "outcome",
+      "proposed": "typing-speed"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "pitch",
+      "proposed": "19 mm"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "layout",
+      "proposed": "AZERTY"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "digit_sequence",
+      "proposed": "index-middle-index"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "grip",
+      "proposed": "power"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "id": "typing-transition",
+      "condition": "practice",
+      "proposed": "none"
+    },
+    "expect": {
+      "status": "unresolved",
+      "value": null
     }
   }
 ]

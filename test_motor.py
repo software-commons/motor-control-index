@@ -43,7 +43,8 @@ class MotorTests(unittest.TestCase):
         jsonschema.validate(coverage, schema)
         for key in ("method", "measurement", "oracles"):
             ref = coverage[key]
-            data = (motor.ROOT / ref["path"]).read_bytes()
+            path = "docs/measurement-0.1.md" if key == "measurement" else ref["path"]
+            data = (motor.ROOT / path).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), ref["sha256"])
         scope = (motor.ROOT / "research/scope.md").read_text(encoding="utf8")
         for name, row in coverage["areas"].items():

@@ -7,6 +7,11 @@ import subprocess
 import sys
 
 
+METHOD = "alternation-method"
+METHOD_FIELDS = {"definitions", "instruction", "formula", "reported_unit", "unit_caveat",
+                 "method_locator", "method_citation", "method_recheck"}
+
+
 def validate(directory, root):
     pins = json.loads((root / "governance.json").read_bytes())
     head = subprocess.check_output(["git", "-C", directory, "rev-parse", "HEAD"], text=True).strip()
@@ -36,9 +41,28 @@ def validate(directory, root):
                 or evidence["status"] != "provisional"):
             raise ValueError("unexpected claim binding")
         projected.append((name, evidence["revision"]))
+        for field, fact in row["facts"].items():
+            expected = [name, "mapping"]
+            if field == "unresolved_proposal":
+                expected = ["mapping"]
+                if fact["value"] is not None:
+                    raise ValueError("invalid unresolved sentinel")
+            if name == "finger-repetition" and field in METHOD_FIELDS:
+                expected = [METHOD, "mapping"]
+                if not fact["value"]:
+                    raise ValueError("missing method")
+            if fact["evidence"] != expected:
+                raise ValueError("wrong field binding")
+        if name == "finger-repetition":
+            method = document["evidence"][METHOD]
+            if method["status"] != "provisional" or method["locator"] != "sces:claim/" + METHOD:
+                raise ValueError("unexpected method binding")
+            if not METHOD_FIELDS <= row["facts"].keys():
+                raise ValueError("incomplete methods")
+            projected.append((METHOD, method["revision"]))
     if not selected or sorted(selected) != sorted(projected):
         raise ValueError("projected and eligible claim revisions differ")
-    print(f"{len(selected)} eligible reports. No publication decision.")
+    print(f"{len(selected)} eligible claims. No publication decision.")
 
 
 if __name__ == "__main__":

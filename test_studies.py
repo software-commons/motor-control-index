@@ -36,7 +36,7 @@ class StudyTests(unittest.TestCase):
     def test_changed_conditions(self):
         args = dict(id="typing-transition", condition="geometry")
         self.assertEqual(studies.query("applicable", args)["missing"], ["geometry"])
-        for proposal, expected in (("French-AZERTY-reference", "same"), ("19 mm pitch", "different")):
+        for proposal, expected in (("French-AZERTY-reference", None), ("19 mm pitch", None)):
             answer = studies.query("applicable", dict(args, proposed=proposal))
             self.assertEqual(answer["value"], expected)
         self.assertIsNone(studies.query("applicable", dict(args, condition="posture",
@@ -102,3 +102,97 @@ class StudyTests(unittest.TestCase):
                 studies.query("applicable", args)
         self.assertEqual(studies.query("applicable", dict(id="head-cursor", condition="geometry",
                                                           proposed=" "))["missing"], ["geometry"])
+
+    def consumers(self):
+        raw = Engine(self.doc)
+        return (lambda op, args: raw.run(op, **args)), studies.inspection(self.doc)
+
+    def test_unknown_matrix(self):
+        for call in self.consumers():
+            for row in self.doc["records"]:
+                for key in studies.SETUP:
+                    for token in ("unknown", "", " ", " UNKNOWN ", "\t"):
+                        args = dict(id=row["id"], condition=key, proposed=token)
+                        result = call("applicable", args)
+                        self.assertEqual((result["status"], result["value"]), ("unresolved", None))
+                        if "missing" in result:
+                            self.assertEqual(result["missing"], [key])
+                        else:
+                            reason = key if row["facts"][key]["value"] is None else "unresolved_proposal"
+                            self.assertEqual(result["unknown"], [dict(id=row["id"], field=reason)])
+            for token in (False, 1, [], None):
+                with self.assertRaises(DataError):
+                    call("applicable", dict(id="foot-geometry", condition="posture", proposed=token))
+        with self.assertRaises(DataError):
+            Engine(self.doc).run("applicable", id="foot-geometry", condition="posture")
+
+    def test_ordered_pairs(self):
+        rows = {r["id"]: r["facts"] for r in self.doc["records"]}
+        for call in self.consumers():
+            for left in rows:
+                for right in rows:
+                    result = call("compare", dict(left=left, right=right))
+                    self.assertEqual(result["status"], "unresolved")
+                    missing = set()
+                    for key in studies.COMPARE:
+                        a, b = (rows[i][key]["value"] for i in (left, right))
+                        for i in (left, right):
+                            if rows[i][key]["value"] is None:
+                                missing.add((i, key))
+                        equal = None if None in (a, b) else a == b
+                        self.assertEqual(result["value"][key], dict(left=a, right=b, equal=equal))
+                    self.assertEqual({(v["id"], v["field"]) for v in result["unknown"]}, missing)
+
+    def test_conditions_and_controls(self):
+        for call in self.consumers():
+            for key in ("geometry", "pitch", "travel", "layout", "digit_sequence", "grip", "practice"):
+                for proposal in ("19 mm pitch", "French-AZERTY-reference", "ABA"):
+                    result = call("applicable", dict(id="typing-transition", condition=key, proposed=proposal))
+                    self.assertIsNone(result["value"])
+                    self.assertEqual(result["unknown"], [dict(id="typing-transition", field=key)])
+            for name, key, value, expected in (
+                ("typing-transition", "classification", "French-AZERTY-reference", "same"),
+                ("foot-geometry", "geometry", "width-2-to-10cm-distance-10-to-100cm", "same"),
+                ("foot-geometry", "posture", "seated", "different"),
+                ("reach-preparation", "posture", "standing", "different"),
+                ("reach-preparation", "posture", "sitting", None),
+                ("reach-preparation", "unlisted", "a", "unsupported"),
+                ("finger-repetition", "outcome", "typing-speed", None),
+            ):
+                answer = call("applicable", dict(id=name, condition=key, proposed=value))
+                self.assertEqual(answer["value"], expected)
+                if expected is None:
+                    self.assertEqual(answer["unknown"], [dict(id=name, field="unresolved_proposal")])
+        import motor
+        examples = motor.read("movements.json")
+        self.assertEqual(examples["alternate"]["sequence"], examples["repeat"]["sequence"])
+        self.assertNotEqual(examples["alternate"]["strategy"], examples["repeat"]["strategy"])
+        diff = Engine(motor.build()).run("compare", left="wide", right="narrow")
+        self.assertIs(diff["value"]["geometry"]["equal"], False)
+
+    def test_alternation(self):
+        row = studies.query("inspect", dict(id="finger-repetition"))
+        self.assertEqual(row["outcome"], "repetition-rate")
+        self.assertEqual(row["formula"], "accumulative repetition/frequency")
+        self.assertEqual(row["reported_unit"], "keys/s")
+        self.assertIn("No conversion", row["unit_caveat"])
+        for phrase in ("same correct key", "incorrect keys", "slope"):
+            self.assertIn(phrase, row["definitions"])
+        self.assertIsNone(row["digit_sequence"])
+        self.assertEqual(row["sources"]["definitions"], ["alternation-method", "mapping"])
+        for concept in ("speed", "comfort", "fatigue", "layout"):
+            for call in self.consumers():
+                with self.assertRaises(ValueError):
+                    call("rank", dict(by=concept))
+
+    def test_field_states(self):
+        for state, status in (("withdrawn", "unresolved"), ("conflicting", "conflicting")):
+            name = "foot-geometry"
+            self.doc["evidence"][name]["status"] = state
+            studies.STUDIES.write_bytes(encode(self.doc))
+            for call in self.consumers():
+                result = call("applicable", dict(id=name, condition="posture", proposed="seated"))
+                self.assertIsNone(result["value"])
+                self.assertEqual(result["status"], status)
+                self.assertEqual(result["unknown"], [dict(id=name, field="posture")])
+                self.assertEqual(result["trace"][0]["evidence"][name]["status"], state)
