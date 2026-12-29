@@ -1,0 +1,446 @@
+[
+  {
+    "operation": "retrieve",
+    "case": "positive",
+    "inputs": {
+      "effector": "eyes",
+      "task": "orient",
+      "sequence": "fixate-shift",
+      "device": "eye tracker"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "matched": [
+          "gaze"
+        ],
+        "unresolved": [],
+        "excluded": [
+          "alternate",
+          "dispute",
+          "drill",
+          "narrow",
+          "partial",
+          "repeat",
+          "rest",
+          "wide"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "retrieve",
+    "case": "negative",
+    "inputs": {
+      "effector": "hand",
+      "task": "point",
+      "sequence": "move-click",
+      "device": "trackpad"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "matched": [],
+        "unresolved": [],
+        "excluded": [
+          "alternate",
+          "dispute",
+          "drill",
+          "gaze",
+          "narrow",
+          "partial",
+          "repeat",
+          "rest",
+          "wide"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "retrieve",
+    "case": "boundary",
+    "inputs": {
+      "effector": "hand",
+      "task": "point",
+      "sequence": "move-click",
+      "device": "mouse fixed gain"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "matched": [
+          "narrow",
+          "wide"
+        ],
+        "unresolved": [],
+        "excluded": [
+          "alternate",
+          "dispute",
+          "drill",
+          "gaze",
+          "partial",
+          "repeat",
+          "rest"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "retrieve",
+    "case": "conflict",
+    "inputs": {
+      "effector": "fingers",
+      "task": "type",
+      "sequence": "ABA",
+      "device": "linear keys 2 mm travel"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": {
+        "matched": [
+          "alternate",
+          "partial",
+          "repeat"
+        ],
+        "unresolved": [
+          "dispute"
+        ],
+        "excluded": [
+          "drill",
+          "gaze",
+          "narrow",
+          "rest",
+          "wide"
+        ]
+      }
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "positive",
+    "inputs": {
+      "effector": "fingers",
+      "side": "right",
+      "posture": "seated",
+      "support": "forearm supported",
+      "task": "type",
+      "sequence": "ABA",
+      "strategy": "index-middle-index",
+      "objective": "enter ABA",
+      "geometry": "19 mm pitch",
+      "frame": "keyboard plane",
+      "device": "linear keys 2 mm travel",
+      "feedback": "echo",
+      "expertise": "novice",
+      "practice": "none",
+      "exposure": "one trial",
+      "population": "fictional adults",
+      "outcome": "correct transitions",
+      "error": "wrong key per stroke",
+      "id": "alternate"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": ""
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "negative",
+    "inputs": {
+      "effector": "fingers",
+      "side": "right",
+      "posture": "standing",
+      "support": "forearm supported",
+      "task": "type",
+      "sequence": "ABA",
+      "strategy": "index-middle-index",
+      "objective": "enter ABA",
+      "geometry": "19 mm pitch",
+      "frame": "keyboard plane",
+      "device": "touch",
+      "feedback": "echo",
+      "expertise": "expert",
+      "practice": "none",
+      "exposure": "1 hour",
+      "population": "fictional adults",
+      "outcome": "correct transitions",
+      "error": "wrong key per stroke",
+      "id": "alternate"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": "posture device expertise exposure "
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "boundary",
+    "inputs": {
+      "effector": "hand",
+      "side": "right",
+      "posture": "seated",
+      "support": "forearm supported",
+      "task": "point",
+      "sequence": "move-click",
+      "strategy": "direct",
+      "objective": "select disk",
+      "geometry": "8 px disk at 100 px",
+      "frame": "display pixels",
+      "device": "mouse fixed gain",
+      "feedback": "cursor",
+      "expertise": "novice",
+      "practice": "none",
+      "exposure": "one trial",
+      "population": "fictional adults",
+      "outcome": "hit",
+      "error": "outside disk per click",
+      "id": "wide"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": "geometry "
+    }
+  },
+  {
+    "operation": "applicable",
+    "case": "conflict",
+    "inputs": {
+      "effector": "fingers",
+      "side": "right",
+      "posture": "seated",
+      "support": "forearm supported",
+      "task": "type",
+      "sequence": "ABA",
+      "strategy": "index-middle-index",
+      "objective": "enter ABA",
+      "geometry": "19 mm pitch",
+      "frame": "keyboard plane",
+      "device": "linear keys 2 mm travel",
+      "feedback": "echo",
+      "expertise": "novice",
+      "practice": "none",
+      "exposure": "one trial",
+      "population": "fictional adults",
+      "outcome": "correct transitions",
+      "error": "wrong key per stroke",
+      "id": "dispute"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "compare",
+    "case": "positive",
+    "inputs": {
+      "left": "alternate",
+      "right": "repeat"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "objective": {
+          "left": "enter ABA",
+          "right": "enter ABA",
+          "equal": true
+        },
+        "outcome": {
+          "left": "correct transitions",
+          "right": "correct transitions",
+          "equal": true
+        },
+        "geometry": {
+          "left": "19 mm pitch",
+          "right": "19 mm pitch",
+          "equal": true
+        },
+        "frame": {
+          "left": "keyboard plane",
+          "right": "keyboard plane",
+          "equal": true
+        },
+        "error": {
+          "left": "wrong key per stroke",
+          "right": "wrong key per stroke",
+          "equal": true
+        },
+        "exposure": {
+          "left": "one trial",
+          "right": "one trial",
+          "equal": true
+        },
+        "strategy": {
+          "left": "index-middle-index",
+          "right": "index-index-index",
+          "equal": false
+        },
+        "result": {
+          "left": "two correct transitions",
+          "right": "one correct transition",
+          "equal": false
+        }
+      }
+    }
+  },
+  {
+    "operation": "compare",
+    "case": "negative",
+    "inputs": {
+      "left": "wide",
+      "right": "narrow"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "objective": {
+          "left": "select disk",
+          "right": "select disk",
+          "equal": true
+        },
+        "outcome": {
+          "left": "hit",
+          "right": "hit",
+          "equal": true
+        },
+        "geometry": {
+          "left": "32 px disk at 100 px",
+          "right": "8 px disk at 100 px",
+          "equal": false
+        },
+        "frame": {
+          "left": "display pixels",
+          "right": "display pixels",
+          "equal": true
+        },
+        "error": {
+          "left": "outside disk per click",
+          "right": "outside disk per click",
+          "equal": true
+        },
+        "exposure": {
+          "left": "one trial",
+          "right": "one trial",
+          "equal": true
+        },
+        "strategy": {
+          "left": "direct",
+          "right": "direct",
+          "equal": true
+        },
+        "result": {
+          "left": "hit",
+          "right": "hit",
+          "equal": true
+        }
+      }
+    }
+  },
+  {
+    "operation": "compare",
+    "case": "boundary",
+    "inputs": {
+      "left": "wide",
+      "right": "wide"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": {
+        "objective": {
+          "left": "select disk",
+          "right": "select disk",
+          "equal": true
+        },
+        "outcome": {
+          "left": "hit",
+          "right": "hit",
+          "equal": true
+        },
+        "geometry": {
+          "left": "32 px disk at 100 px",
+          "right": "32 px disk at 100 px",
+          "equal": true
+        },
+        "frame": {
+          "left": "display pixels",
+          "right": "display pixels",
+          "equal": true
+        },
+        "error": {
+          "left": "outside disk per click",
+          "right": "outside disk per click",
+          "equal": true
+        },
+        "exposure": {
+          "left": "one trial",
+          "right": "one trial",
+          "equal": true
+        },
+        "strategy": {
+          "left": "direct",
+          "right": "direct",
+          "equal": true
+        },
+        "result": {
+          "left": "hit",
+          "right": "hit",
+          "equal": true
+        }
+      }
+    }
+  },
+  {
+    "operation": "compare",
+    "case": "conflict",
+    "inputs": {
+      "left": "alternate",
+      "right": "dispute"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": {
+        "objective": {
+          "left": "enter ABA",
+          "right": "enter ABA",
+          "equal": true
+        },
+        "outcome": {
+          "left": "correct transitions",
+          "right": "correct transitions",
+          "equal": true
+        },
+        "geometry": {
+          "left": "19 mm pitch",
+          "right": null,
+          "equal": null
+        },
+        "frame": {
+          "left": "keyboard plane",
+          "right": "keyboard plane",
+          "equal": true
+        },
+        "error": {
+          "left": "wrong key per stroke",
+          "right": "wrong key per stroke",
+          "equal": true
+        },
+        "exposure": {
+          "left": "one trial",
+          "right": "one trial",
+          "equal": true
+        },
+        "strategy": {
+          "left": "index-middle-index",
+          "right": "index-middle-index",
+          "equal": true
+        },
+        "result": {
+          "left": "two correct transitions",
+          "right": "two correct transitions",
+          "equal": true
+        }
+      }
+    }
+  }
+]

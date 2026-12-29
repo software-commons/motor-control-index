@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motor:fixture:0.1.0",
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "unknown",
+                "conflicting",
+                "insufficient",
+                "withdrawn",
+                "inapplicable"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": {
+    "pattern": "^[a-z][a-z0-9-]*$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "effector",
+      "side",
+      "posture",
+      "support",
+      "task",
+      "sequence",
+      "strategy",
+      "objective",
+      "geometry",
+      "frame",
+      "device",
+      "feedback",
+      "expertise",
+      "practice",
+      "exposure",
+      "population",
+      "outcome",
+      "error",
+      "result",
+      "basis",
+      "limitation"
+    ],
+    "properties": {
+      "effector": {
+        "$ref": "#/$defs/condition"
+      },
+      "side": {
+        "$ref": "#/$defs/condition"
+      },
+      "posture": {
+        "$ref": "#/$defs/condition"
+      },
+      "support": {
+        "$ref": "#/$defs/condition"
+      },
+      "task": {
+        "$ref": "#/$defs/condition"
+      },
+      "sequence": {
+        "$ref": "#/$defs/condition"
+      },
+      "strategy": {
+        "$ref": "#/$defs/condition"
+      },
+      "objective": {
+        "$ref": "#/$defs/condition"
+      },
+      "geometry": {
+        "$ref": "#/$defs/condition"
+      },
+      "frame": {
+        "$ref": "#/$defs/condition"
+      },
+      "device": {
+        "$ref": "#/$defs/condition"
+      },
+      "feedback": {
+        "$ref": "#/$defs/condition"
+      },
+      "expertise": {
+        "$ref": "#/$defs/condition"
+      },
+      "practice": {
+        "$ref": "#/$defs/condition"
+      },
+      "exposure": {
+        "$ref": "#/$defs/condition"
+      },
+      "population": {
+        "$ref": "#/$defs/condition"
+      },
+      "outcome": {
+        "$ref": "#/$defs/condition"
+      },
+      "error": {
+        "$ref": "#/$defs/condition"
+      },
+      "result": {
+        "$ref": "#/$defs/condition"
+      },
+      "basis": {
+        "const": "simulated"
+      },
+      "limitation": {
+        "$ref": "#/$defs/condition"
+      },
+      "alternative": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    }
+  }
+}
