@@ -1,3 +1,29 @@
+# MCI-01 · Research checkpoint 0.2.0
+
+This development draft stops before Measurement Index integration. There is no canonical release, publication decision, clinical advice or general ranking. Do not poll or schedule continuation.
+
+## Identity and replay
+
+Use the Git tree that contains this handoff. The self-contained study input manifest SHA-256 is a7f1ec559a59a1fc1b2ce725f8b82b2f8fde1b6d107f82e031d7ec0d425e1a16 (canonical bytes of registry/study-inputs.json). The pinned reader and policy are in governance.json. The historical adoption and prior local snapshot remain below.
+
+| Artifact | SHA-256 |
+|---|---|
+| build/studies/knowledge.json | ad3611453a6bda16822106a4316579debc7a40481195af8a0bbd2baaf8c8e25e |
+| build/knowledge.json (fictional) | 25e2b78847cf8ff28fdc5ca0c5400e8c1a4c9d5b9d764154a05b756bf9d5a549 |
+| research/cases.json (raw) | 7a09e0008268e892a15700c9cf8dd53c0f418675f7429cf12d199e16db8d8de0 |
+
+Follow [the offline commands](README.md) from a clean checkout. Python 3.12.16, Commons Engine 1.1.1. Local results include 19 passing tests, 12 study and 12 synthetic operation cases, and all 15 reviewed study attributions passing the pinned eligibility check without a release selection. The independent replay and two corrected defects are in [operations review](research/operations-review.md).
+
+## Completion and limitations
+
+All 19 planned and supplemental passes reconciled. Six of six areas have reviewed study-specific findings. No unresolved contradiction for these exact attributions. All six broader contrasts have independently reviewed insufficiency explanations. See [coverage](research/coverage-review.md) and [search and acquisition limits](research/method.md). These bounds do not imply that the wider literature is exhausted. No unanswered search pass counted as a negative result. All three operations run on each package. There is no review of a final publication candidate and no attempt to reproduce individual participant analyses.
+
+The original missing tag and branch protections were addressed in [the adoption decision](docs/governance.md). An agent's scientific review is distinct from GitHub account approval. Protected integration does not license the underlying texts. Source permissions remain specific to each record.
+
+Only the ten future measurement checks in [the dependency register](docs/measurement.md) are scheduled for a subsequent assignment. Start with python -B -m unittest test_motor.MotorTests.test_absent_and_unsupported_measurement. Verify independent qualification of the future immutable Measurement Index edition, authenticated digest and scope before mapping. There are no provisional external bindings. Reassess every changed claim and rule before any qualification. Do not infer that resolving a dependency will answer the six broader scientific contrasts.
+
+---
+
 # Historical pre-adoption record
 
 This entry describes the original local archive only. Its SHA256SUMS and blocker list are historical. See [current governance](docs/governance.md) for updated controls.

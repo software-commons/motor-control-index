@@ -1,0 +1,37 @@
+"""Run from the repository with -I -B and the trusted, pinned policy checkout."""
+import json
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+import sys
+
+
+def validate(directory, root):
+    pins = json.loads((root / "governance.json").read_bytes())
+    head = subprocess.check_output(["git", "-C", directory, "rev-parse", "HEAD"], text=True).strip()
+    if head != pins["policy"]:
+        raise ValueError("unexpected verifier revision")
+    verifier = directory / "tools/sces/validate.py"
+    if sha256(verifier.read_bytes()).hexdigest() != "d9cc54c045722a9449f9dcdecfa0c1a73f15e7cf14a27e8b79b56cce6157822f":
+        raise ValueError("unexpected verifier bytes")
+    sys.path.insert(0, str(verifier.parent))
+    from validate import Registry, key, policy_bundle
+    now = datetime.now(timezone.utc)
+    registry = Registry(root, policy_bundle(), now, repository=pins["repository"])
+    if (root / "sces/publication.json").exists():
+        raise ValueError("development only")
+    selected = set()
+    for claim in registry.entries["claim"]:
+        identity = key(claim)
+        if registry.dispositions.get(identity, {}).get("evidence") == "supported":
+            registry.check_eligibility(identity, now)
+            selected.add(claim["id"])
+    rows = json.loads((root / "build/studies/knowledge.json").read_bytes())["records"]
+    if not selected or sorted(selected) != sorted(row["id"] for row in rows):
+        raise ValueError("projected and eligible study sets differ")
+    print(f"{len(selected)} eligible reports. No publication decision.")
+
+
+if __name__ == "__main__":
+    validate(Path(sys.argv[1]).resolve(), Path(__file__).resolve().parents[1])

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:motor:entity:0.2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "claims"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^experiment-[0-9]+(-[a-z0-9-]+)?$"},
+    "kind": {"const": "study-contrast"},
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "id", "revision"],
+        "properties": {
+          "kind": {"const": "claim"},
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "revision": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}
