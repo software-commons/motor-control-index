@@ -50,6 +50,12 @@ jobs:
         working-directory: index
         run: |
           python -B motor.py build
+          python -B studies.py build
+          cp build/studies/knowledge.json "$RUNNER_TEMP/studies.json"
+          python -B studies.py build
+          cmp "$RUNNER_TEMP/studies.json" build/studies/knowledge.json
+          python -I -B tools/validate_studies.py ../policy
+          python -I -B ../standard/tools/qualification/knowledge.py build/studies research/cases.json --fixture
           cp build/knowledge.json "$RUNNER_TEMP/first.json"
           python -B motor.py build
           cmp "$RUNNER_TEMP/first.json" build/knowledge.json

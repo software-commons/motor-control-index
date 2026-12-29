@@ -34,11 +34,11 @@ class MotorTests(unittest.TestCase):
             self.assertEqual(result["matches"][key]["evidence"][key]["locator"],
                              "fixtures/movements.json#/" + key)
 
-    def test_coverage(self):
+    def test_pre_adoption_coverage(self):
         folder = motor.ROOT / "registry/coverage"
-        raw = (folder / "current.json").read_bytes()
+        raw = (folder / "snapshots/0.1.0.json").read_bytes()
         coverage = json.loads(raw)
-        self.assertEqual(raw, (folder / "snapshots/0.1.0.json").read_bytes())
+        self.assertEqual(coverage["edition"], "0.1.0")
         schema = json.loads((motor.ROOT / "schemas/domain/coverage.schema.json").read_bytes())
         jsonschema.validate(coverage, schema)
         for key in ("method", "measurement", "oracles"):

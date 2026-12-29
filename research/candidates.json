@@ -1,0 +1,1235 @@
+{
+  "10456112": {
+    "area": "M2",
+    "passes": [
+      "M2-2"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "status": "excluded"
+  },
+  "11099451": {
+    "abstract_sha256": "b05ba42bde022920adfe500f8b0cfff6206bb90f2c29ef75d78ca13e94f322d2",
+    "area": "M2",
+    "passes": [
+      "M2-2"
+    ],
+    "reason": "callosal contributions",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "11322157": {
+    "abstract_sha256": "8bcee11e2b1fec17b6fbf4759a9fe9f1c5541089b3587662a78ee05b5c510de0",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "11486120": {
+    "abstract_sha256": "3df9c181c4470d5231247b3a4c227cb0167929a98aea36109a04b965ed2f8f30",
+    "area": "M1",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "harness-range",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "11539107": {
+    "abstract_sha256": "724fff05a48e5c6423541793676ce444d27cf55c8dd30887454459022106a1e1",
+    "area": "M4",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "click-drag",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "included"
+  },
+  "14582524": {
+    "abstract_sha256": "f7c5be443165ef5ba5ce0a80d3cbe6ac4ddb541755c7ab74815ee82cdfc3dcda",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "context"
+  },
+  "14607193": {
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "17126941": {
+    "abstract_sha256": "0e0192a340e371ac89e8be7d1682f985689809338c9f8eac49659ea8225b6dce",
+    "area": "M4",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "mouse-correction",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "17273871": {
+    "abstract_sha256": "ea19eb3091a27f7f3e5caf5e5b3eada750184037c1aaeeb6c9c49f8076aae3f0",
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "foot-geometry",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "included"
+  },
+  "17343946": {
+    "abstract_sha256": "6173d18de317c2a23c99f8b7a8efedccab98fb8c37721856a9b63a4da036692e",
+    "area": "M2",
+    "passes": [
+      "M2-2"
+    ],
+    "reason": "reach-initiation",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "included"
+  },
+  "18183437": {
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "18436630": {
+    "abstract_sha256": "9a23afbadc158ad4920b82e9fe30fb92c0586081db4de10680df9a3e300fcf9b",
+    "area": "M5",
+    "passes": [
+      "M5-2"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "excluded"
+  },
+  "1859256": {
+    "abstract_sha256": "81a5f6fb9633b1300e73653f6b4f78b0fc83fc06f8d92c7403425bf369624460",
+    "area": "M1",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "reach-preparation",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "18828047": {
+    "abstract_sha256": "b3653839bd61058d5953db621930829e0a6519f5897e05ef94c0cdaf4e837b98",
+    "area": "M4",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "19841704": {
+    "abstract_sha256": "e534f21851e89abec85da4ba16ece60b372541f54eed341d02264eceabcf2a08",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "head-cursor",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "included"
+  },
+  "21423659": {
+    "abstract_sha256": "10c110c2be592628ab5b1b92ad6b13f8f84d578b0c60b9016c7282ff0b5f6c43",
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "22425725": {
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "22472945": {
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "23111429": {
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "23392852": {
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "25200763": {
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "status": "excluded"
+  },
+  "25364223": {
+    "abstract_sha256": "9a6ab87e47e0bcc07ec3de51243c52ba44e6475bbd7008a0ff65a9904d1e3e93",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "lip-kinematics",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "included"
+  },
+  "25365477": {
+    "abstract_sha256": "c155e5bf1622f51a73e7455b654129b57c267ebed6cc1e87ad91f09ff4dddf17",
+    "area": "M6",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "25542201": {
+    "abstract_sha256": "5b4ebb2691e6a6530bc887b952c6f4b7239033f28fbd360aad514111ab6f3b39",
+    "area": "M3",
+    "passes": [
+      "M3-0",
+      "M3-1"
+    ],
+    "reason": "assisted digit individuation",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "26182066": {
+    "abstract_sha256": "42c9ffea06c85abc65c9cfd3d8332a1022c4fde03309aff98a3772fd69be2051",
+    "area": "M5",
+    "passes": [
+      "M5-1"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "excluded"
+  },
+  "27531152": {
+    "abstract_sha256": "7e51f2bab912bfe55026238eccb875feb3b6c810254d7ac86d7871b53f816f2b",
+    "area": "M2",
+    "passes": [
+      "M2-0",
+      "M2-2"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "28222504": {
+    "abstract_sha256": "0b43ade1da0c8369a051c05a52da444e407d1a727cb01add0186c3f21c9c1eb0",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "28494172": {
+    "abstract_sha256": "a61084f07daafeab5f5f353ccf0f48aaa96ca5420799214dfebd8f9569512f95",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "context"
+  },
+  "28802437": {
+    "abstract_sha256": "d3d1944f3937a35227a5e9471fe468def7dbde21945114ffeb6c78951adca274",
+    "area": "M4",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "context"
+  },
+  "29666884": {
+    "abstract_sha256": "3ef4b9191d7365ea3ece5dfeff15c29802e8323263a08d05d9a6e4e833ff3c50",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "asymmetry and advance preparation",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "29947956": {
+    "abstract_sha256": "84dc60230ed84b5b5a5164fc7b176bafb322855d5d46b2bcba40009c3cf54b6d",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "Interpersonal timing rather than two hands of one participant",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "excluded"
+  },
+  "30825836": {
+    "abstract_sha256": "b3baa95a91c4e3e8c5c21f6605c2f9ffa04eaa77683e1aa8a189b10c15b88cd8",
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "30832766": {
+    "abstract_sha256": "ccb56122e05edb1e521c776a1441c8b00fe87c7be3afbaa322501913808a7530",
+    "area": "M6",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "fatigue-learning",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "31064378": {
+    "abstract_sha256": "6a21bd9471fc12f872b4a48392467354edac9058b974f677c5cac175776ab8ea",
+    "area": "M2",
+    "passes": [
+      "M2-0",
+      "M2-2"
+    ],
+    "reason": "tremor and tapping variability",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "31441513": {
+    "abstract_sha256": "588f1f39805b43bee8abd8929e5696d1a1d752335690f579c3a4cf2ea8f60f34",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "31654137": {
+    "abstract_sha256": "7b7ab490c689cec1d5aaf423cc6575214cfb83453139332ff72ae3d25e91140d",
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "32919094": {
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "33026906": {
+    "abstract_sha256": "ffe580aff173073652ceb61488ef7e7c4986b3401196248785295c084f1aeb7e",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "startle-response",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "included"
+  },
+  "33315888": {
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "status": "excluded"
+  },
+  "33780326": {
+    "abstract_sha256": "bd1ddb68b684c016c77350c33f386d7c0a8a0a5327eae63489fab7957c9b21fd",
+    "area": "M5",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "multimodal-selection",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "34320845": {
+    "abstract_sha256": "2cb792de88a610bfee8d5558c72284a5cef91723d702b9f097f7b7c16b3556bb",
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "gaze-reach",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "34449841": {
+    "abstract_sha256": "528b7d7253b90d948f1435bb70dca32042f86a7285ef72b122ece93f2a6aaf1c",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "34597705": {
+    "abstract_sha256": "b107ca013c553de04b93fa00c9e03bedc1ebda9b86e2672cabdac332a2e13fd6",
+    "area": "M5",
+    "passes": [
+      "M5-0",
+      "M5-2"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "35253780": {
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "status": "excluded"
+  },
+  "35687993": {
+    "abstract_sha256": "45cd5b9ea8d40df1b0a02dbceb42b0c102b09962ba147e08c0c395379a406749",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Mid-air text entry without physical key or finger-independence contrast",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "35930064": {
+    "area": "M3",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "typing-transition",
+    "status": "included"
+  },
+  "35970254": {
+    "abstract_sha256": "1864321a4fe26788eee635f707b8d79e3a9de85a670f9e940928598baa0095ce",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "36565342": {
+    "abstract_sha256": "c9070e0883b5be9e00c88497787f2c492e6e2602fca009b22328e06b19f7b5bc",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "grasp smoothness",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "36682508": {
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "status": "excluded"
+  },
+  "37098085": {
+    "abstract_sha256": "d1405ca748343eb20a1e07b17b5e983914d4519eb053864f57fca494b61b514b",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "accessible virtual keyboard",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "37379842": {
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "status": "excluded"
+  },
+  "37574743": {
+    "abstract_sha256": "cc7e9e01455c3746cc10bbcf8718e2d5fd82da75b4ca230b661566aac63b517b",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "finger-repetition",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "included"
+  },
+  "37599616": {
+    "abstract_sha256": "643c8739f6af0c605e0e48dea3a3011e0ee59ec6a9853ca42f0de4810c9edc6d",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Estimation, protocol, simulation or diagnosis rather than observed physical fingering contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "37612581": {
+    "abstract_sha256": "208e271852821bbf5678c26498ca3f66eb63fe6775f92bb7524b2df1719da359",
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "attention versus saccades",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "37944314": {
+    "abstract_sha256": "7b245c1a2a665bd770b85f2ff0991eea8638c957b86ccbe6ed7bc77d015b00cc",
+    "area": "M5",
+    "passes": [
+      "M5-0",
+      "M5-2"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "38563980": {
+    "abstract_sha256": "b09281cd08dae14572366da80ad2fa922832879930302b0887a70fb4490ffaa2",
+    "area": "M5",
+    "passes": [
+      "M5-0"
+    ],
+    "reason": "No direct assistive selection or reach versus saccade performance contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "38649315": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "39204903": {
+    "abstract_sha256": "4882dc9f26be546f12d0c0f2ace6486f8f3170b9ed443700a303ba04ed6cb249",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "39528588": {
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "39615234": {
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Estimation, protocol, simulation or diagnosis rather than observed physical fingering contrast",
+    "status": "excluded"
+  },
+  "40288787": {
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Estimation, protocol, simulation or diagnosis rather than observed physical fingering contrast",
+    "status": "excluded"
+  },
+  "40363267": {
+    "abstract_sha256": "66e1e454bc3d5fb2f99fbefd6da7a76cbaea946c3ed6242c8bcfb551cf24b893",
+    "area": "M4",
+    "passes": [
+      "M4-2"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "40489084": {
+    "abstract_sha256": "59c39b6b0f1bd743bee5bc52baa2d84f9f2edc6c38b8205896aff47939e2e1a1",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Estimation, protocol, simulation or diagnosis rather than observed physical fingering contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "40762577": {
+    "abstract_sha256": "12e3144f4e7b6a4192bef2b653ae4e98dbc4b46b5df7f547d202cbf979b035b0",
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "Holding, wheelchair outcomes, reach training or reaching kinematics without the specified support and distance comparison",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "41057265": {
+    "abstract_sha256": "b7781ab115d72b2c039fda4efeeec6d8b28a87cee6dc58ce990d383490698780",
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "Holding, wheelchair outcomes, reach training or reaching kinematics without the specified support and distance comparison",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "41138687": {
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "41210094": {
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "41261910": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "41263249": {
+    "abstract_sha256": "e8eb7456a6cf8e0ea9f712ed095252bbd3d84258a76c4d4381e0aa7aa21babcd",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "41366447": {
+    "abstract_sha256": "b2fe12f0da5154871425774601a9086ff64169dda17cd9bee8bf0fef6718c9f6",
+    "area": "M1",
+    "passes": [
+      "M1-1",
+      "M1-2"
+    ],
+    "reason": "Holding, wheelchair outcomes, reach training or reaching kinematics without the specified support and distance comparison",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "41405797": {
+    "abstract_sha256": "d3470edd72d00cc05cc7abae67dac61bbe1d0dafe34d7825825587faa47b2b68",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "No direct paired-hand initiation comparison for the registered cue or spatial manipulations",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "excluded"
+  },
+  "41673385": {
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "41697072": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "41733485": {
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "41840138": {
+    "abstract_sha256": "ba4d1c3e3db233249fcb0b228e6b8ade37675f4eab3d5ab984588da8a37b127c",
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "neural decoding versus physical execution",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "41934499": {
+    "abstract_sha256": "8e07d5bc01aaea2200526271623a8024ebf03b4c8cf19eabadd498029319eeef",
+    "area": "M4",
+    "passes": [
+      "M4-1"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "41975488": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "42013272": {
+    "abstract_sha256": "4a016bd0e6dd9f4280e14e5da7bfba20dc4dd7280d84208e932467575718e4b1",
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "42047406": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42054369": {
+    "abstract_sha256": "e285ab1836f1df440de86f953ee04e948a2e2cecb1be210de18df3fdb80bcc53",
+    "area": "M2",
+    "passes": [
+      "M2-0"
+    ],
+    "reason": "callosal mechanisms",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "42159597": {
+    "abstract_sha256": "0f3eca8629310fabbe9b8a88b5cb1709543283dcf0f3b71474f26d3d1ebbe212",
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "touchscreen and cognitive covariates",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "42177781": {
+    "area": "M1",
+    "passes": [
+      "M1-1",
+      "M1-2"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "42216782": {
+    "area": "M6",
+    "passes": [
+      "M6-1",
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42218804": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42224075": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42330571": {
+    "abstract_sha256": "cbe689c9319013b29f4d3cb920b350f2e2bd0cd95468f60def416ee803e0409f",
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "Holding, wheelchair outcomes, reach training or reaching kinematics without the specified support and distance comparison",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "42345269": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42419416": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "42446061": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42480681": {
+    "abstract_sha256": "df878aabea893714251537d017b6fcd990a8cec328a63f93aba42b7e11872bfa",
+    "area": "M6",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "42723547": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42748148": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42773645": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42785247": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42804235": {
+    "abstract_sha256": "67fe4f3146ad532a91578456524ffce34fcc46302c1ffd5e0d2e8006aa7678e1",
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "42814069": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "42817281": {
+    "area": "M1",
+    "passes": [
+      "M1-2"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "42841554": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42904463": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42906393": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "42906600": {
+    "abstract_sha256": "bf7d04e250a4a2fad121cfd9fe93f7fd76dda2040530d33936f091f7bbe1ef68",
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "Physiology or motor response without the requested repeated-practice contrast",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "excluded"
+  },
+  "42965617": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "42978410": {
+    "area": "M3",
+    "passes": [
+      "M3-3"
+    ],
+    "reason": "Pediatric typing sample",
+    "status": "excluded"
+  },
+  "42997323": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43006155": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43014232": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "43036715": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "43068563": {
+    "abstract_sha256": "8b7e125f326dd11bdf8c5b577efcb142c392116b547040cc512b76ae0a2f9e2d",
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Joint or communicative gesture, dataset or recognition design without the specified acquisition contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "43069690": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43077287": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "43084491": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "43114756": {
+    "area": "M1",
+    "passes": [
+      "M1-0",
+      "M1-1"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "43114994": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "43115523": {
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43127605": {
+    "abstract_sha256": "e30cd2a70e0dd5426d581d2bca05e433fa6b5ec74690f00f89b4f2d4b1644a66",
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "gait aftereffects",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  },
+  "43137765": {
+    "abstract_sha256": "e10e8fea48e552fee6288d60c9ce0efae783a3b12c453747cca2b51bd16e9932",
+    "area": "M1",
+    "passes": [
+      "M1-0",
+      "M1-2"
+    ],
+    "reason": "Holding, wheelchair outcomes, reach training or reaching kinematics without the specified support and distance comparison",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "excluded"
+  },
+  "43142484": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43148015": {
+    "area": "M4",
+    "passes": [
+      "M4-0"
+    ],
+    "reason": "Language, education, music, perception or non-target population, no relevant input geometry comparison",
+    "status": "excluded"
+  },
+  "43153693": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43162588": {
+    "abstract_sha256": "49d8b5da9d8d72d624f40b0f204ceb542326a21afd20a562d178ed4f80e9cabd",
+    "area": "M6",
+    "passes": [
+      "M6-1"
+    ],
+    "reason": "Physiology or motor response without the requested repeated-practice contrast",
+    "retrieved": "2026-12-29T02:40:31Z",
+    "status": "excluded"
+  },
+  "43176534": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43177176": {
+    "area": "M6",
+    "passes": [
+      "M6-2"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43197220": {
+    "abstract_sha256": "acce9173eb7209d31cc506cbdf52b176ff4a0f4793af4ea508ed99ffdc830353",
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "tapping-transfer",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "included"
+  },
+  "43199089": {
+    "area": "M6",
+    "passes": [
+      "M6-0",
+      "M6-1"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43200419": {
+    "area": "M1",
+    "passes": [
+      "M1-1"
+    ],
+    "reason": "Different task or population, no seated reaching contrast",
+    "status": "excluded"
+  },
+  "43205990": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "43222334": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "Physiology or motor response without the requested repeated-practice contrast",
+    "status": "excluded"
+  },
+  "43222533": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43222673": {
+    "area": "M1",
+    "passes": [
+      "M1-0"
+    ],
+    "reason": "No seated upper-limb reaching intervention identified in screening metadata",
+    "status": "excluded"
+  },
+  "43224425": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43226702": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43234837": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "43250102": {
+    "area": "M6",
+    "passes": [
+      "M6-0"
+    ],
+    "reason": "No relevant motor practice transfer, fatigue or delayed retest identified",
+    "status": "excluded"
+  },
+  "6698142": {
+    "abstract_sha256": "472a6568fb2b1e0b47c8dfbfae23ff4722f3f4b9cbfd96681960fa17ccf5b5d0",
+    "area": "M4",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:43:09Z",
+    "status": "context"
+  },
+  "9340078": {
+    "abstract_sha256": "7f37bc2d582511f41fd32ed56a3cdc10c0a8499a91c736153bcc6ce51b1cd4bd",
+    "area": "M3",
+    "passes": [
+      "targeted-challenge"
+    ],
+    "reason": "Boundary check only. Not offered as primary evidence for the indexed contrast.",
+    "retrieved": "2026-12-29T02:40:01Z",
+    "status": "context"
+  },
+  "9497145": {
+    "abstract_sha256": "002e227094d64c546de676ffe7b22b9cb5f1e6ebb60b4337211095d51214d146",
+    "area": "M2",
+    "passes": [
+      "M2-2"
+    ],
+    "reason": "amplitude cue timing",
+    "retrieved": "2026-12-29T02:40:28Z",
+    "status": "context"
+  }
+}
