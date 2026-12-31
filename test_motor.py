@@ -96,6 +96,42 @@ class MotorTests(unittest.TestCase):
                 motor.query(name, dict(pair, travel=10))
         self.assertIn("No ranking", motor.query("compare", pair)["explanation"])
 
+    def test_missing_does_not_hide_invalid_arguments(self):
+        for name, args in (("retrieve", {"device": ""}),
+                           ("applicable", dict(self.proposal, geometry=None)),
+                           ("compare", {"left": "alternate"})):
+            with self.subTest(name=name):
+                with self.assertRaises(DataError):
+                    motor.query(name, dict(args, measurement="qualified"))
+        with self.assertRaises(DataError):
+            motor.query("compare", {"left": False, "right": " "})
+        with self.assertRaises(DataError):
+            motor.query("describe", {"measurement": "qualified"})
+        with self.assertRaises(DataError):
+            motor.query("compare", [])
+
+    def test_excess_arguments_refused_before_writing(self):
+        extra = '{"measurement":"qualified"}'
+        motor.PACKAGE.write_bytes(b"retain")
+        for argv in (["build", extra], ["build", "{}"], ["describe", "{}", extra],
+                     ["compare", "{}", extra], ["inspect", '{"id":"rest"}', extra]):
+            with self.subTest(argv=argv):
+                with self.assertRaises(DataError):
+                    motor.main(argv)
+                self.assertEqual(motor.PACKAGE.read_bytes(), b"retain")
+
+    def test_inspection_refuses_missing_or_unrecognized_identity(self):
+        for value in (None, False, "", " ", "not-a-movement", [], {}):
+            with self.subTest(value=value), self.assertRaises(DataError):
+                motor.query("inspect", {"id": value})
+
+    def test_missing_string_inputs(self):
+        for args in ({"left": "alternate"}, {"left": "alternate", "right": None},
+                     {"left": "alternate", "right": " \t"}):
+            with self.subTest(args=args):
+                self.assertEqual(motor.query("compare", args),
+                                 dict(status="unresolved", missing=["right"], value=None))
+
     def test_rebuild_and_tamper(self):
         self.assertEqual(motor.PACKAGE.read_bytes(), encode(motor.build()))
         self.doc["evidence"]["alternate"]["locator"] = "substitution"
