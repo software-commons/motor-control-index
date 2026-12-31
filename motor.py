@@ -96,39 +96,57 @@ def build():
 
 
 def query(name, args):
+    if not isinstance(args, dict):
+        raise DataError("expected a JSON object")
     doc = build()
     engine = Engine.open(PACKAGE, sha256=digest(encode(doc)))
     if name == "describe":
+        if args:
+            raise DataError("describe takes no inputs")
         return engine.describe()
     if name == "inspect":
         if set(args) != {"id"}:
             raise ValueError("inspect requires only id")
-        row = next(r for r in doc["records"] if r["id"] == args["id"])
+        if not isinstance(args["id"], str) or not args["id"].strip():
+            raise DataError("inspect requires a nonblank string id")
+        row = next((r for r in doc["records"] if r["id"] == args["id"]), None)
+        if row is None:
+            raise DataError("unknown record")
         refs = {ref for f in row["facts"].values() for ref in f["evidence"]}
         return dict(record=row, evidence={k: doc["evidence"][k] for k in sorted(refs)})
     operations = engine.describe()["operations"]
     if name not in operations:
         raise ValueError("Unsupported operation. No ranking, conversion or measurement certification.")
     contract = operations[name]["inputs"]
-    missing = sorted(k for k in contract if args.get(k) is None or
-                     isinstance(args[k], str) and not args[k].strip())
+    for key, value in args.items():
+        if key not in contract:
+            raise DataError(f"{name}: unexpected input {key!r}")
+        if value is not None and not isinstance(value, str):
+            raise DataError(f"{name}.{key}: expected string")
+    missing = sorted(k for k in contract if args.get(k) is None or not args[k].strip())
     if missing:
         return dict(status="unresolved", missing=missing, value=None)
     return engine.run(name, **args)
 
 
+def main(argv):
+    command = argv[0] if argv else "describe"
+    if command == "build":
+        if len(argv) != 1:
+            raise DataError("build takes no arguments")
+        data = encode(build())
+        PACKAGE.parent.mkdir(exist_ok=True)
+        PACKAGE.write_bytes(data)
+        print(digest(data))
+    else:
+        if len(argv) > 2:
+            raise DataError("expected at most one JSON object")
+        args = parse(argv[1].encode()) if len(argv) == 2 else {}
+        print(json.dumps(query(command, args), indent=2))
+
+
 if __name__ == "__main__":
     try:
-        command = sys.argv[1] if len(sys.argv) > 1 else "describe"
-        if command == "build":
-            data = encode(build())
-            PACKAGE.parent.mkdir(exist_ok=True)
-            PACKAGE.write_bytes(data)
-            print(digest(data))
-        else:
-            args = parse(sys.argv[2].encode()) if len(sys.argv) > 2 else {}
-            if not isinstance(args, dict):
-                raise ValueError("expected a JSON object")
-            print(json.dumps(query(command, args), indent=2))
-    except (DataError, ValueError, KeyError, StopIteration, OSError) as error:
-        sys.exit(f"Request refused: {error or 'unknown record'}")
+        main(sys.argv[1:])
+    except (DataError, ValueError, KeyError, OSError) as error:
+        sys.exit(f"Request refused: {error}")

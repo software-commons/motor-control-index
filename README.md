@@ -65,6 +65,8 @@ print(motor.query("applicable", proposal)["missing"])  # ['geometry']
 
 ## Fictional operation examples
 
+Run `motor.py build` without arguments. For queries, pass at most one JSON object. Use an empty object for `describe` and only a known, nonblank string `id` for `inspect`. For the three operations below, omitted, null or blank inputs return `unresolved` with the missing names. Extra fields such as `measurement` and non-string values other than null cause an input error even when another field is missing.
+
 All branches use design policy and simulated rows only. Record, field and relation evidence resolves inside build/knowledge.json to exact fixture locators. Inspect alternate for the sequence, support, device assumptions and limits. Its alternative link points to repeat. The two scripted results differ in correct transitions. Neither establishes speed, comfort, risk or a preferred fingering.
 
 | Operation | Contract and oracle | Limits and open review |
